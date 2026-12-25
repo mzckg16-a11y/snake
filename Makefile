@@ -1,4 +1,4 @@
-include $(PSL1GHT)/ppu_rules
+ include $(PSL1GHT)/ppu_rules
 
 .RECIPEPREFIX := >
 
@@ -17,7 +17,8 @@ $(BUILDDIR):
 > mkdir -p $@
 
 main.o: main.c
-> $(CC) $(CFLAGS) -c $< -o $@
+> sed 's/rsxInit(&ctx, /ctx = rsxInit(/' main.c > fixed.c
+> $(CC) $(CFLAGS) -c fixed.c -o $@
 
 $(TARGET).elf: main.o
 > $(CC) $^ $(LDFLAGS) $(LIBS) -o $@

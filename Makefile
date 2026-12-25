@@ -1,21 +1,23 @@
 include $(PSL1GHT)/ppu_rules
 
+.RECIPEPREFIX := >
+
 TARGET    := snake
 TITLE     := Snake
 APPID     := SNAKE0001
 CONTENTID := UP0001-$(APPID)_00-0000000000000000
 BUILDDIR  := $(CURDIR)/build
-CFLAGS    := -O2 -Wall $(MACHDEP) -I$(LIBPSL1GHT_INC)
-LDFLAGS   := $(MACHDEP) -L$(LIBPSL1GHT_LIB)
+CFLAGS    := -O2 -Wall $(MACHDEP) $(LIBPSL1GHT_INC)
+LDFLAGS   := $(MACHDEP) $(LIBPSL1GHT_LIB)
 LIBS      := -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
 
 all: $(BUILDDIR) $(TARGET).pkg
 
 $(BUILDDIR):
-	mkdir -p $@
+> mkdir -p $@
 
 main.o: main.c
-	$(CC) $(CFLAGS) -c $< -o $@
+> $(CC) $(CFLAGS) -c $< -o $@
 
 $(TARGET).elf: main.o
-	$(CC) $^ $(LDFLAGS) $(LIBS) -o $@
+> $(CC) $^ $(LDFLAGS) $(LIBS) -o $@

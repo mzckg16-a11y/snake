@@ -127,7 +127,7 @@ static const char *GL[] = {
  "111001111001111","101101111001001","111100111001111","111100111101111",
  "111001001001001","111101111101111","111101111001111"};
 
-static void text(int x, int y, int s, const char *t, u32 color) {
+static void draw_text(int x, int y, int s, const char *t, u32 color) {
     int i;
     for (; *t; t++, x += 4*s) {
         const char *p = strchr(CH, *t);
@@ -138,7 +138,7 @@ static void text(int x, int y, int s, const char *t, u32 color) {
 }
 
 static void center(int y, int s, const char *t, u32 color) {
-    text((W - (strlen(t)*4 - 1) * s) / 2, y, s, t, color);
+    draw_text((W - (strlen(t)*4 - 1) * s) / 2, y, s, t, color);
 }
 
 /* game */
@@ -211,11 +211,11 @@ static void draw(void) {
     }
 
     sprintf(buf, "SCORE %d", score);
-    text(ox, oy/3, s, buf, 0xFFFFFF);
+    draw_text(ox, oy/3, s, buf, 0xFFFFFF);
     sprintf(buf, "TIME %d", secs);
     center(oy/3, s, buf, 0x80D8FF);
     sprintf(buf, "BEST %d", best);
-    text(ox + c*COLS - 36*s, oy/3, s, buf, 0xFFD54F);
+    draw_text(ox + c*COLS - 36*s, oy/3, s, buf, 0xFFD54F);
 
     if (state == TITLE) {
         center(H/3, s*5, "SNAKE", 0x9CFF57);
